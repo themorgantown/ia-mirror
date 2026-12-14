@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.2.6] - 2026-12-14
+
+### Dependencies
+- Bump `internetarchive` 5.12.1 → 5.13.0. The `ia` subcommand list is unchanged. The `IA_PYPI_VERSION` build-arg in `docker/Dockerfile`, `release-buildx.yml` and the README now also read 5.13.0. On `main` they had been left at 5.12.1 while `docker/requirements.txt` already moved, so image metadata disagreed with the installed library.
+- Bump `python-socketio` 5.18.1 → 5.20.0 (5.19.0 landed on `main` since v1.2.5). `Flask-SocketIO` 5.7.2 still requires only `python-socketio>=5.12.0`. The vendored Socket.IO client stays on the 4.x protocol.
+- Bump `pip` 26.3 → 26.3.1 (build-time only; pip is removed from the final image).
+- Bump the base image `python:3.15.2-alpine3.24` → `python:3.15.3-alpine3.25`. The Alpine minor bump brings newer OS packages, which is how OS-level CVE fixes reach the image.
+- `Flask` 3.1.3, `Flask-CORS` 6.0.5, `Flask-SocketIO` 5.7.2, `gunicorn` 27.0.1, `pytest` 9.2.0, `pytest-flask` 1.3.0, vendored Socket.IO client 4.8.4 and vendored Bootstrap 5.3.9 are already at their latest releases. They are unchanged.
+
+### CI/CD
+- Bump `anchore/sbom-action` 0.24.3 → 0.24.4 and `peter-evans/create-issue-from-file` 6.0.0 → 6.1.0 (upstream dependency maintenance only; no input changes).
+- `actions/checkout` 7.0.1, `actions/setup-python` 7.1.0, `actions/upload-artifact` 7.0.2, `docker/build-push-action` 7.4.0, `docker/login-action` 4.8.0, `docker/setup-buildx-action` 4.4.1, `docker/setup-qemu-action` 4.4.0, `hadolint/hadolint-action` 3.5.0 and `peter-evans/dockerhub-description` 5.0.0 are already at their latest releases. All actions remain pinned to immutable commit SHAs.
+
 ## [1.2.5] - 2026-11-23
 
 ### Fixed

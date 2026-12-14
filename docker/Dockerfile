@@ -1,7 +1,7 @@
 # Production image for ia-mirror
-ARG IA_PYPI_VERSION="5.12.1"
-ARG PROJECT_VERSION="1.2.5"
-FROM python:3.15.2-alpine3.24 AS base
+ARG IA_PYPI_VERSION="5.13.0"
+ARG PROJECT_VERSION="1.2.6"
+FROM python:3.15.3-alpine3.25 AS base
 ARG IA_PYPI_VERSION
 ARG PROJECT_VERSION
 
